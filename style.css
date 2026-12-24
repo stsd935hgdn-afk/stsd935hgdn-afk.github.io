@@ -100,7 +100,11 @@ h2, h3, .hero p, .values dd { word-break: keep-all; }
 .values dt { color: var(--accent); font-weight: 500; }
 .values dd { font-size: clamp(21px, 2.8vw, 32px); font-weight: 700; line-height: 1.5; }
 
-/* 作品 */
+/* 実現したいこと */
+.vision { display: grid; grid-template-columns: 5fr 7fr; gap: 0 64px; }
+.vision p + p { margin-top: 16px; }
+
+/* 取り組み */
 .feature {
   display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: end;
   padding: 48px; background: var(--panel); border-radius: 4px;
@@ -115,15 +119,15 @@ h2, h3, .hero p, .values dd { word-break: keep-all; }
 
 .works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 48px; margin-top: 72px; }
 .works article {
-  display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0;
+  display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0;
   align-items: start; justify-items: start;
 }
 .works h3 { font-size: 24px; line-height: 1.4; margin-bottom: 8px; }
-.works .facts { width: 100%; margin-block: 24px; }
-.works .facts div { grid-template-columns: 5.2em 1fr; gap: 12px; }
+.works .link { margin-top: 16px; }
 
 /* スキル */
 .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
+.skills.three { grid-template-columns: repeat(3, 1fr); gap: 40px 48px; }
 .skills dt { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
 .skills dd { color: var(--muted); }
 
@@ -139,14 +143,22 @@ figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 .timeline li:first-child { padding-top: 0; }
 .timeline span { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
 .timeline strong { display: block; }
-.background { display: grid; grid-template-columns: 7fr 3fr; gap: 64px; }
+.background { display: grid; grid-template-columns: 1fr 1fr; gap: 88px 64px; }
+.background .timeline li { grid-template-columns: 6.5em 1fr; }
 
 /* 連絡先 */
 .contact { margin-top: 128px; padding-block: 88px 40px; background: var(--panel); }
+.mail { margin-bottom: 40px; font-size: clamp(18px, 2.2vw, 24px); font-weight: 500; }
+.mail a { text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.mail a:hover { color: var(--accent); }
 .contact ul { display: flex; flex-wrap: wrap; gap: 16px 48px; }
 .contact li a {
-  font-size: clamp(21px, 2.6vw, 28px); font-weight: 700;
-  text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 8px;
+  display: inline-flex; align-items: center; gap: 14px; min-height: 44px;
+  font-size: clamp(21px, 2.6vw, 28px); font-weight: 700; text-decoration: none;
+}
+.contact li img { flex: none; }
+.contact li span {
+  text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 8px;
 }
 .contact li a:hover { color: var(--accent); }
 .copyright { margin-top: 88px; font-size: 14px; color: var(--muted); }
@@ -156,7 +168,7 @@ figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
   .works { grid-template-columns: 1fr; }
   .works article { grid-row: auto; grid-template-rows: none; }
   .feature { grid-template-columns: 1fr; gap: 32px; }
-  .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  .timeline li, .background .timeline li { grid-template-columns: 1fr; gap: 2px; }
 }
 
 @media (max-width: 720px) {
@@ -181,7 +193,7 @@ figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
   .hero-text { padding-bottom: 32px; }
   .section { padding-top: 88px; }
   h2 { font-size: 26px; margin-bottom: 28px; }
-  .about, .career, .skills, .background { grid-template-columns: 1fr; }
+  .about, .career, .skills, .skills.three, .background, .vision { grid-template-columns: 1fr; }
   .skills { gap: 28px; }
   .background { gap: 88px; }
   .career figure { position: static; }
